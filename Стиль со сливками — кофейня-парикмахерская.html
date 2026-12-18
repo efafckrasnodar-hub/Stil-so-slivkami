@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="espresso">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стиль со сливками — кофейня-парикмахерская в Краснодаре</title>
+  <meta name="description" content="Кофейня-парикмахерская «Стиль со сливками» в Краснодаре на ул. Сормовской, 177. Стрижки, окрашивание, маникюр, педикюр и свежий кофе. Рейтинг 5,0 на Яндекс Картах.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23231c18'/%3E%3Cpath d='M16 26h26v12a13 13 0 0 1-26 0V26zm26 4h4a6 6 0 0 1 0 12h-4' stroke='%23d4a97d' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22 18c0-3 3-3 3-6M30 18c0-3 3-3 3-6' stroke='%23f2e7d5' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <style>
+    /* --- Цветовые темы: «Эспрессо» (тёмная по умолчанию) и «Сливки» (светлая) --- */
+    :root,
+    :root[data-theme="espresso"] {
+      --bg: #17120f;
+      --bg-elev: #1f1814;
+      --surface: #271f1a;
+      --surface-2: #312721;
+      --header-bg: rgba(23, 18, 15, 0.84);
+      --border: rgba(242, 231, 213, 0.09);
+      --border-strong: rgba(242, 231, 213, 0.17);
+      --text: #f5ede2;
+      --text-muted: #b8aa99;
+      --text-dim: #8c7e6e;
+      --accent: #d4a97d;
+      --accent-soft: rgba(212, 169, 125, 0.15);
+      --accent-hover: #e2bc94;
+      --btn-text: #1b1410;
+      --ok: #79b498;
+      --ok-soft: rgba(121, 180, 152, 0.16);
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+      --glow: radial-gradient(circle at 85% -8%, rgba(212, 169, 125, 0.18), transparent 48%);
+      --radius: 18px;
+      --radius-sm: 12px;
+      color-scheme: dark;
+    }
+
+    :root[data-theme="cream"] {
+      --bg: #faf6f0;
+      --bg-elev: #f3ece2;
+      --surface: #ffffff;
+      --surface-2: #f0e7da;
+      --header-bg: rgba(250, 246, 240, 0.86);
+      --border: rgba(45, 34, 26, 0.09);
+      --border-strong: rgba(45, 34, 26, 0.16);
+      --text: #2a2019;
+      --text-muted: #6e5f52;
+      --text-dim: #928274;
+      --accent: #9c6b43;
+      --accent-soft: rgba(156, 107, 67, 0.12);
+      --accent-hover: #835633;
+      --btn-text: #fff9f2;
+      --ok: #2e7d5b;
+      --ok-soft: rgba(46, 125, 91, 0.11);
+      --shadow: 0 14px 36px rgba(45, 34, 26, 0.08);
+      --glow: radial-gradient(circle at 85% -8%, rgba(196, 148, 102, 0.18), transparent 50%);
+      color-scheme: light;
+    }
+
+    /* --- Базовый сброс и типографика --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--glow), var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    a:hover { color: var(--accent-hover); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1120px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    /* --- Верхняя тонкая плашка демо-концепта --- */
+    .demo-bar {
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 7px 12px;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    /* --- Шапка --- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.28s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      font-size: 15.5px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav a:hover { color: var(--text); }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-btn:hover { color: var(--text); }
+    .theme-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    /* --- Кнопки --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--btn-text);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: var(--btn-text);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* --- Hero-блок --- */
+    .hero {
+      padding: 46px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4.8vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      font-size: 16.5px;
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rating-num {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+
+    .stars {
+      color: var(--accent);
+      font-size: 15px;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+
+    .rating-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .info-icon {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-item strong {
+      color: var(--text);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* --- Общие секции --- */
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: clamp(23px, 3vw, 32px);
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    /* --- Каталог услуг и блок «Мой визит» --- */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-text);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .service-card.in-visit {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent-soft);
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-note {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 15.5px;
+      white-space: nowrap;
+    }
+
+    /* --- Панель «Мой визит» --- */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .sticky-panel {
+      position: sticky;
+      top: 86px;
+    }
+
+    .visit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .visit-list {
+      list-style: none;
+      margin: 14px 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .visit-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .visit-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      font-family: inherit;
+    }
+
+    .visit-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .total-num {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .empty-state {
+      padding: 18px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* --- Преимущества --- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* --- Отзывы --- */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .review-author {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* --- Запись и контакты --- */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 11px 13px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      display: none;
+    }
+    .status-msg.show { display: block; }
+    .status-msg.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid rgba(121, 180, 152, 0.3);
+    }
+
+    .contact-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .contact-line strong {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .phone-link {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .phone-link:hover { color: var(--accent); }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 4px 0;
+    }
+
+    /* --- Футер --- */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* --- Мягкое уведомление (Toast) --- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* --- Адаптивность (mobile-first полировка) --- */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .catalog-layout,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid,
+      .reviews-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sticky-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding-top: 30px; }
+      .nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .nav a { font-size: 13px; }
+      .features-grid,
+      .reviews-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" role="note">
+    Демо-концепт сайта · цены в меню приведены для примера
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Стиль со сливками — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <path d="M6 12h15v7a7.5 7.5 0 0 1-15 0v-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M21 14h2.5a3 3 0 0 1 0 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10 8c0-2 2-2 2-4M16 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M6 26.5h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          Стиль со сливками
+          <span class="brand-sub">Кофейня-парикмахерская · Краснодар</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#coffee-jump" id="nav-coffee">Кофейня</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="Выбор темы оформления">
+        <button type="button" class="theme-btn" data-theme="espresso" aria-pressed="true">Эспрессо</button>
+        <button type="button" class="theme-btn" data-theme="cream" aria-pressed="false">Сливки</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero-блок -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Комсомольский м-н · Сормовская, 177</span>
+          <h1>Место, где стрижка начинается с хорошего кофе</h1>
+          <p class="hero-lead">
+            Уютная кофейня-парикмахерская в Краснодаре: стрижки, окрашивание, маникюр, педикюр и свежий кофе — всё в одном тёплом пространстве.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking">Записаться онлайн</a>
+            <a class="btn btn-ghost" href="#services">Смотреть меню и прайс</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Рейтинг и контакты">
+          <div>
+            <div class="rating-row">
+              <div class="rating-num">5,0</div>
+              <div>
+                <div class="stars" aria-label="5 из 5 звёзд">★★★★★</div>
+                <div class="rating-meta">Яндекс Карты · 45 оценок, 42 отзыва</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-list">
+            <div class="info-item">
+              <svg class="info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span><strong>ул. Сормовская, 177</strong>1 этаж, справа от фотоателье Фокус</span>
+            </div>
+            <div class="info-item">
+              <svg class="info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span><strong><a href="tel:+79034472882">+7 903 447 28 82</a></strong>Позвонить или записаться через Dikidi</span>
+            </div>
+          </div>
+
+          <a class="btn btn-ghost btn-sm btn-full" href="https://dikidi.net/ru/profile/stil_so_slivkami_2088827" target="_blank" rel="noopener noreferrer">
+            Открыть онлайн-запись Dikidi ↗
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Интерактивный каталог услуг и кофейни -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Услуги и меню кофейни</h2>
+            <p class="section-sub">Добавляйте процедуры и напитки в «Мой визит», чтобы прикинуть общую стоимость. Все позиции указаны как пример цены.</p>
+          </div>
+          <span class="badge" id="coffee-jump">Пример цены</span>
+        </div>
+
+        <div class="catalog-layout">
+          <div>
+            <div class="tabs" id="category-tabs" role="group" aria-label="Фильтр по категориям"></div>
+            <div class="services-grid" id="services-grid"></div>
+          </div>
+
+          <aside class="panel sticky-panel" aria-label="Мой визит">
+            <div class="visit-head">
+              <h3>Мой визит</h3>
+              <span class="badge" id="visit-count">0 поз.</span>
+            </div>
+            <ul class="visit-list" id="visit-list"></ul>
+            <div class="visit-total">
+              <span class="section-sub">Ориентировочно</span>
+              <span class="total-num" id="visit-total">0 ₽</span>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="visit-to-form">Перенести в заявку</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="visit-clear">Очистить</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Почему заходят к нам -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Почему заходят к нам</h2>
+            <p class="section-sub">Формат, в котором уход за собой становится приятной паузой в дне.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 9h12v5a6 6 0 0 1-12 0V9Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M7 5c0-1.5 1.5-1.5 1.5-3M12 5c0-1.5 1.5-1.5 1.5-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Кофе и бьюти в одном месте</h3>
+            <p>Забежать на латте со сливками перед стрижкой или взять раф с собой после маникюра — удобно и экономит время.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Внимательные мастера и уют</h3>
+            <p>Спокойная атмосфера без суеты, аккуратная работа с деталями и тёплое отношение, за которое гости ставят 5,0.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>Удобно на Сормовской</h3>
+            <p>Комсомольский микрорайон, ул. Сормовская, 177 — первый этаж, справа от фотоателье «Фокус».</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы гостей -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Отзывы гостей</h2>
+            <p class="section-sub">Рейтинг 5,0 на Яндекс Картах (45 оценок, 42 отзыва) — гости чаще всего хвалят персонал и кофе.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C+%D0%A1%D0%BE%D1%80%D0%BC%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F+177+%D0%A1%D1%82%D0%B8%D0%BB%D1%8C+%D1%81%D0%BE+%D1%81%D0%BB%D0%B8%D0%B2%D0%BA%D0%B0%D0%BC%D0%B8" target="_blank" rel="noopener noreferrer">
+            Смотреть на Яндекс Картах ↗
+          </a>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review-text">«Очень уютное место! Пока ждала мастера, выпила вкуснейший кофе. Стрижкой осталась полностью довольна — обязательно вернусь.»</p>
+            <div class="review-author">
+              <span>Гость салона</span>
+              <span>Яндекс Карты · пример</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review-text">«Приятный и внимательный персонал, всё аккуратно и без спешки. Формат кофейни и парикмахерской — супер идея для района.»</p>
+            <div class="review-author">
+              <span>Гость салона</span>
+              <span>Яндекс Карты · пример</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 из 5">★★★★★</div>
+            <p class="review-text">«Делала маникюр и взяла латте со сливками. Атмосфера как в гостях у друзей, при этом сервис на высоте.»</p>
+            <div class="review-author">
+              <span>Гость салона</span>
+              <span>Яндекс Карты · пример</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Запись и контакты -->
+    <section id="booking" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Запись и контакты</h2>
+            <p class="section-sub">Выберите удобный способ: быстрая заявка ниже или прямая онлайн-запись в Dikidi.</p>
+          </div>
+        </div>
+
+        <div class="booking-grid" id="contacts">
+          <div class="panel">
+            <h3>Быстрая заявка</h3>
+            <p class="section-sub" style="margin-bottom: 14px;">Сюда автоматически подставляются позиции из блока «Мой визит».</p>
+
+            <form id="booking-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-name">Ваше имя</label>
+                  <input id="f-name" class="input" type="text" maxlength="80" placeholder="Например, Анна" required>
+                </div>
+                <div class="field">
+                  <label for="f-phone">Телефон</label>
+                  <input id="f-phone" class="input" type="tel" maxlength="32" placeholder="+7 (900) 000-00-00" required>
+                </div>
+                <div class="field field-full">
+                  <label for="f-visit">Выбранные услуги и напитки</label>
+                  <input id="f-visit" class="input" type="text" maxlength="300" readonly value="Пока ничего не выбрано">
+                </div>
+                <div class="field field-full">
+                  <label for="f-comment">Комментарий</label>
+                  <textarea id="f-comment" class="textarea" rows="3" maxlength="300" placeholder="Желаемый день, время или вопрос"></textarea>
+                </div>
+                <div class="field field-full">
+                  <div class="row-actions">
+                    <button type="submit" class="btn btn-primary">Оставить заявку</button>
+                    <a class="btn btn-ghost" href="https://dikidi.net/ru/profile/stil_so_slivkami_2088827" target="_blank" rel="noopener noreferrer">
+                      Записаться в Dikidi ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <p class="form-note">В демо-концепте заявка сохраняется только локально в этом браузере и никуда не отправляется.</p>
+              <div id="form-status" class="status-msg" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <aside class="panel contact-stack" aria-label="Контактная информация">
+            <h3>Как нас найти</h3>
+
+            <div class="contact-line">
+              <svg class="info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <div>
+                <strong>Краснодар, ул. Сормовская, 177</strong>
+                1 этаж, справа от фотоателье Фокус<br>
+                Комсомольский микрорайон
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-ghost btn-sm btn-full" id="copy-address">
+              Скопировать адрес
+            </button>
+
+            <hr class="divider">
+
+            <div class="contact-line">
+              <svg class="info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <div>
+                <a class="phone-link" href="tel:+79034472882">+7 903 447 28 82</a>
+                <div>Звонки и запись на удобное время</div>
+              </div>
+            </div>
+
+            <a class="btn btn-primary btn-sm btn-full" href="https://dikidi.net/ru/profile/stil_so_slivkami_2088827" target="_blank" rel="noopener noreferrer">
+              Перейти в Dikidi для онлайн-записи ↗
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 «Стиль со сливками» — кофейня-парикмахерская в Краснодаре.</span>
+      <span>Демо-концепт сайта</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const THEME_KEY = 'sss_theme_v1';
+      const VISIT_KEY = 'sss_visit_v1';
+      const LEADS_KEY = 'sss_demo_leads_v1';
+      const FULL_ADDRESS = 'Краснодар, ул. Сормовская, 177 (1 этаж, справа от фотоателье Фокус)';
+
+      const CATEGORIES = ['Все', 'Волосы', 'Маникюр и педикюр', 'Кофейня'];
+
+      const CATALOG = [
+        { id: 'w-cut', cat: 'Волосы', title: 'Женская стрижка', desc: 'Консультация мастера, стрижка по форме и лёгкая сушка.', price: 1200, from: true },
+        { id: 'm-cut', cat: 'Волосы', title: 'Мужская стрижка', desc: 'Классическая или современная стрижка с оформлением контуров.', price: 800, from: true },
+        { id: 'color', cat: 'Волосы', title: 'Окрашивание в один тон', desc: 'Ровный оттенок и бережный уход за волосами.', price: 2500, from: true },
+        { id: 'style', cat: 'Волосы', title: 'Укладка', desc: 'Повседневная или праздничная укладка под ваш образ.', price: 900, from: true },
+
+        { id: 'mani-gel', cat: 'Маникюр и педикюр', title: 'Маникюр с покрытием', desc: 'Аккуратная обработка кутикулы и стойкое покрытие.', price: 1400, from: true },
+        { id: 'mani-clean', cat: 'Маникюр и педикюр', title: 'Снятие + комби-маникюр', desc: 'Бережное снятие старого покрытия и чистый маникюр.', price: 800, from: true },
+        { id: 'pedi', cat: 'Маникюр и педикюр', title: 'Педикюр', desc: 'Уход за стопами и ногтями для ощущения лёгкости.', price: 1800, from: true },
+
+        { id: 'cap', cat: 'Кофейня', title: 'Капучино', desc: 'Классический эспрессо с плотной бархатной молочной пенкой.', price: 220, from: false },
+        { id: 'latte', cat: 'Кофейня', title: 'Латте со сливками', desc: 'Фирменный мягкий кофе с нежным сливочным вкусом.', price: 250, from: false },
+        { id: 'raf', cat: 'Кофейня', title: 'Раф карамельный', desc: 'Десертный напиток на сливках с нотками карамели.', price: 280, from: false },
+        { id: 'flat', cat: 'Кофейня', title: 'Флэт Уайт', desc: 'Насыщенный двойной эспрессо и тонкий слой молока.', price: 240, from: false },
+        { id: 'tea', cat: 'Кофейня', title: 'Авторский чай', desc: 'Ароматный согревающий чай с натуральными добавками.', price: 200, from: false }
+      ];
+
+      const state = {
+        activeCat: 'Все',
+        visit: {}
+      };
+
+      let toastTimer = null;
+
+      /* --- Безопасные хелперы DOM и хранилища --- */
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.entries(attrs).forEach(([k, v]) => {
+            if (v === null || v === undefined) return;
+            if (k === 'text') node.textContent = String(v);
+            else if (k === 'className') node.className = String(v);
+            else node.setAttribute(k, String(v));
+          });
+        }
+        if (children) {
+          children.forEach((c) => {
+            if (c !== null && c !== undefined) node.appendChild(c);
+          });
+        }
+        return node;
+      }
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      }
+
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      function formatRub(num) {
+        return num.toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+      }
+
+      /* --- Темы «Эспрессо» / «Сливки» --- */
+      function applyTheme(theme) {
+        const next = theme === 'cream' ? 'cream' : 'espresso';
+        document.documentElement.setAttribute('data-theme', next);
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.theme === next ? 'true' : 'false');
+        });
+        safeSet(THEME_KEY, next);
+      }
+
+      function initThemes() {
+        applyTheme(safeGet(THEME_KEY) || 'espresso');
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+        });
+      }
+
+      /* --- Работа с «Мой визит» --- */
+      function loadVisit() {
+        const raw = safeGet(VISIT_KEY);
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            CATALOG.forEach((item) => {
+              const q = Number(parsed[item.id]);
+              if (Number.isInteger(q) && q > 0 && q <= 20) state.visit[item.id] = q;
+            });
+          }
+        } catch (_) {}
+      }
+
+      function saveVisit() {
+        safeSet(VISIT_KEY, JSON.stringify(state.visit));
+      }
+
+      function renderTabs() {
+        const box = document.getElementById('category-tabs');
+        box.textContent = '';
+        CATEGORIES.forEach((cat) => {
+          const btn = el('button', {
+            type: 'button',
+            className: 'tab-btn',
+            'aria-pressed': state.activeCat === cat ? 'true' : 'false',
+            text: cat
+          });
+          btn.addEventListener('click', () => {
+            state.activeCat = cat;
+            renderTabs();
+            renderCatalog();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('services-grid');
+        grid.textContent = '';
+        const items = state.activeCat === 'Все'
+          ? CATALOG
+          : CATALOG.filter((i) => i.cat === state.activeCat);
+
+        items.forEach((item) => {
+          const qty = state.visit[item.id] || 0;
+          const addBtn = el('button', {
+            type: 'button',
+            className: qty > 0 ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm',
+            text: qty > 0 ? 'В визите (' + qty + ')' : 'Добавить в визит'
+          });
+          addBtn.addEventListener('click', () => {
+            state.visit[item.id] = Math.min(20, (state.visit[item.id] || 0) + 1);
+            saveVisit();
+            renderCatalog();
+            renderVisit();
+            showToast('Добавлено: ' + item.title);
+          });
+
+          const priceText = (item.from ? 'от ' : '') + formatRub(item.price);
+          const card = el('article', { className: qty > 0 ? 'service-card in-visit' : 'service-card' }, [
+            el('div', { className: 'service-top' }, [
+              el('span', { className: 'badge', text: item.cat }),
+              item.from ? el('span', { className: 'service-note', text: 'пример цены' }) : null
+            ]),
+            el('h3', { text: item.title }),
+            el('p', { className: 'service-desc', text: item.desc }),
+            el('div', { className: 'service-footer' }, [
+              el('span', { className: 'price', text: priceText }),
+              addBtn
+            ])
+          ]);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderVisit() {
+        const list = document.getElementById('visit-list');
+        const totalEl = document.getElementById('visit-total');
+        const countEl = document.getElementById('visit-count');
+        const formInput = document.getElementById('f-visit');
+        list.textContent = '';
+
+        const entries = Object.entries(state.visit).filter(([, q]) => q > 0);
+        let total = 0;
+        let totalQty = 0;
+        let hasFrom = false;
+        const summary = [];
+
+        if (!entries.length) {
+          list.appendChild(el('li', {
+            className: 'empty-state',
+            text: 'Нажимайте «Добавить в визит» на услугах или напитках — здесь появится расчёт.'
+          }));
+          totalEl.textContent = formatRub(0);
+          countEl.textContent = '0 поз.';
+          if (formInput) formInput.value = 'Пока ничего не выбрано';
+          return;
+        }
+
+        entries.forEach(([id, qty]) => {
+          const item = CATALOG.find((i) => i.id === id);
+          if (!item) return;
+          total += item.price * qty;
+          totalQty += qty;
+          if (item.from) hasFrom = true;
+          summary.push(item.title + ' × ' + qty);
+
+          const minus = el('button', { type: 'button', className: 'qty-btn', 'aria-label': 'Уменьшить', text: '−' });
+          const plus = el('button', { type: 'button', className: 'qty-btn', 'aria-label': 'Увеличить', text: '+' });
+
+          minus.addEventListener('click', () => {
+            if (state.visit[id] <= 1) delete state.visit[id];
+            else state.visit[id] -= 1;
+            saveVisit();
+            renderCatalog();
+            renderVisit();
+          });
+          plus.addEventListener('click', () => {
+            state.visit[id] = Math.min(20, state.visit[id] + 1);
+            saveVisit();
+            renderCatalog();
+            renderVisit();
+          });
+
+          const li = el('li', { className: 'visit-item' }, [
+            el('div', null, [
+              el('div', { text: item.title }),
+              el('span', { className: 'service-note', text: (item.from ? 'от ' : '') + formatRub(item.price * qty) })
+            ]),
+            el('div', { className: 'visit-qty' }, [
+              minus,
+              el('span', { text: String(qty) }),
+              plus
+            ])
+          ]);
+          list.appendChild(li);
+        });
+
+        const formattedTotal = (hasFrom ? 'от ' : '') + formatRub(total);
+        totalEl.textContent = formattedTotal;
+        countEl.textContent = totalQty + ' поз.';
+        if (formInput) {
+          formInput.value = summary.join('; ') + ' (' + formattedTotal + ')';
+        }
+      }
+
+      /* --- Копирование адреса --- */
+      function copyAddress() {
+        const area = document.createElement('textarea');
+        area.value = FULL_ADDRESS;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+        document.body.removeChild(area);
+        showToast(ok ? 'Адрес скопирован' : 'Не удалось скопировать');
+      }
+
+      /* --- Локальная форма заявки --- */
+      function initForm() {
+        const form = document.getElementById('booking-form');
+        const status = document.getElementById('form-status');
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('f-name').value.trim();
+          const phone = document.getElementById('f-phone').value.trim();
+          const visit = document.getElementById('f-visit').value.trim();
+          const comment = document.getElementById('f-comment').value.trim();
+
+          if (name.length < 2 || phone.length < 6) {
+            showToast('Укажите имя и телефон');
+            return;
+          }
+
+          let existing = [];
+          try {
+            const raw = safeGet(LEADS_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed)) existing = parsed;
+            }
+          } catch (_) {}
+
+          existing.unshift({
+            name: name.slice(0, 80),
+            phone: phone.slice(0, 32),
+            visit: visit.slice(0, 300),
+            comment: comment.slice(0, 300),
+            at: new Date().toISOString()
+          });
+          safeSet(LEADS_KEY, JSON.stringify(existing.slice(0, 20)));
+
+          status.className = 'status-msg show ok';
+          status.textContent = 'Заявка сохранена локально в браузере. Для реальной записи нажмите «Записаться в Dikidi».';
+          form.reset();
+          renderVisit();
+          showToast('Заявка сохранена локально');
+        });
+      }
+
+      function init() {
+        initThemes();
+        loadVisit();
+        renderTabs();
+        renderCatalog();
+        renderVisit();
+        initForm();
+
+        document.getElementById('visit-clear').addEventListener('click', () => {
+          state.visit = {};
+          saveVisit();
+          renderCatalog();
+          renderVisit();
+          showToast('Список очищен');
+        });
+
+        document.getElementById('visit-to-form').addEventListener('click', () => {
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('f-name').focus();
+        });
+
+        document.getElementById('copy-address').addEventListener('click', copyAddress);
+
+        document.getElementById('nav-coffee').addEventListener('click', (e) => {
+          e.preventDefault();
+          state.activeCat = 'Кофейня';
+          renderTabs();
+          renderCatalog();
+          document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
